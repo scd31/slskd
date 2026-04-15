@@ -11,6 +11,7 @@ import {
   Progress,
   Table,
 } from 'semantic-ui-react';
+import api from '../../lib/api';
 
 const getColor = (state) => {
   switch (state) {
@@ -143,7 +144,15 @@ class TransferList extends Component {
                           />
                         </Table.Cell>
                         <Table.Cell className="transferlist-filename">
-                          {getFileName(f.filename)}
+                          {f.direction === 'Download' &&
+                          f.state === 'Completed, Succeeded' ? (
+                            <a
+                              href={console.log({f}) && `${api.defaults.baseURL}/files/downloads/retrieve/${f.filename}`}>
+                              {getFileName(f.filename)}
+                            </a>
+                          ) : (
+                            getFileName(f.filename)
+                          )}
                         </Table.Cell>
                         <Table.Cell className="transferlist-progress">
                           {f.state === 'InProgress' ? (

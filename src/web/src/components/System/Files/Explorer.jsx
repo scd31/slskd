@@ -1,3 +1,4 @@
+import api from '../../../lib/api';
 import { deleteDirectory, deleteFile, list } from '../../../lib/files';
 import { formatBytes, formatDate } from '../../../lib/util';
 import { LoaderSegment } from '../../Shared';
@@ -16,7 +17,10 @@ const FileRow = ({
   <Table.Row key={fullName}>
     <Table.Cell>
       <Icon name="file outline" />
-      {name}
+      <a
+        href={`${api.defaults.baseURL}/files/downloads/retrieve/${subdirectory.join('/')}/${fullName}`}>
+        {name}
+      </a>
     </Table.Cell>
     <Table.Cell>{modifiedAt ? formatDate(modifiedAt) : ''}</Table.Cell>
     <Table.Cell>{length ? formatBytes(length) : ''}</Table.Cell>
